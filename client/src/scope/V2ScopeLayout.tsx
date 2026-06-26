@@ -3,6 +3,7 @@ import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
 import { Outlet } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { DemoSeedInitializer } from '../components/DemoSeedInitializer'
 import { v2Store, v2Persistor } from '../store/v2Store'
 import { ScopePathsProvider, V2_SCOPE_PATHS } from './ScopeContext'
 
@@ -31,9 +32,11 @@ export function V2ScopeLayout() {
         persistor={v2Persistor}
       >
         <QueryClientProvider client={queryClient}>
-          <ScopePathsProvider value={V2_SCOPE_PATHS}>
-            <Outlet />
-          </ScopePathsProvider>
+          <DemoSeedInitializer>
+            <ScopePathsProvider value={V2_SCOPE_PATHS}>
+              <Outlet />
+            </ScopePathsProvider>
+          </DemoSeedInitializer>
         </QueryClientProvider>
       </PersistGate>
     </Provider>

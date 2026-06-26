@@ -2,11 +2,11 @@ import { useCallback, useState } from 'react'
 import { persistor } from '../store'
 import { backendStorageEnabled } from '../config/storageMode'
 import { useAppDispatch } from '../store/hooks'
-import { resetMockEvents } from '../store/mockEventsSlice'
+import { resetEventPayloads, refreshSeedDemoPayload } from '../store/eventPayloadsSlice'
 import { resetEventDynamicRules } from '../store/eventDynamicRulesSlice'
-import { resetSimulator } from '../store/simulatorSlice'
 import { resetExperienceRefresh } from '../store/experienceRefreshSlice'
-import { resetEventPayloads } from '../store/eventPayloadsSlice'
+import { ensureSeedDemoEvents, resetMockEvents } from '../store/mockEventsSlice'
+import { resetSimulator } from '../store/simulatorSlice'
 
 export function DemoResetButton() {
   const dispatch = useAppDispatch()
@@ -29,6 +29,8 @@ export function DemoResetButton() {
       dispatch(resetEventDynamicRules())
       dispatch(resetSimulator())
       dispatch(resetExperienceRefresh())
+      dispatch(ensureSeedDemoEvents())
+      dispatch(refreshSeedDemoPayload())
       await persistor.flush()
     } finally {
       setBusy(false)

@@ -1,4 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import {
+  isPasswordResetSeedEvent,
+  passwordResetSeedEvent,
+} from '../lib/seedDemoEvents'
 import type { SchemaNode } from '../types/schema'
 
 export type StoredMockEvent = {
@@ -45,6 +49,10 @@ export const mockEventsSlice = createSlice({
       }
     },
     resetMockEvents: () => initialState,
+    ensureSeedDemoEvents: (state) => {
+      if (state.events.some(isPasswordResetSeedEvent)) return
+      state.events.unshift(passwordResetSeedEvent())
+    },
   },
 })
 
@@ -53,4 +61,5 @@ export const {
   removeMockEvent,
   updateMockEvent,
   resetMockEvents,
+  ensureSeedDemoEvents,
 } = mockEventsSlice.actions

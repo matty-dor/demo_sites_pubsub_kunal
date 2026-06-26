@@ -1,6 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type { SchemaNode } from '../types/schema'
+import {
+  PASSWORD_RESET_SEED_EVENT_ID,
+  passwordResetSeedPayload,
+} from '../lib/seedDemoEvents'
 import { buildDefaultPayload } from '../lib/schemaDefaults'
+import type { SchemaNode } from '../types/schema'
 
 export type EventPayloadsState = {
   byEventId: Record<string, Record<string, unknown>>
@@ -33,6 +37,9 @@ export const eventPayloadsSlice = createSlice({
       delete state.byEventId[action.payload]
     },
     resetEventPayloads: () => initialState,
+    refreshSeedDemoPayload: (state) => {
+      state.byEventId[PASSWORD_RESET_SEED_EVENT_ID] = passwordResetSeedPayload()
+    },
   },
 })
 
@@ -41,4 +48,5 @@ export const {
   ensureDefaultPayloadForEvent,
   removePayloadForEvent,
   resetEventPayloads,
+  refreshSeedDemoPayload,
 } = eventPayloadsSlice.actions
